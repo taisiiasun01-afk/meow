@@ -24,9 +24,9 @@ namespace Presenter
         /// <exception cref="ArgumentNullException"></exception>
         public CatPresenter(ICatView view, ICatLogic model)
         {
-            this.view = view ?? throw new ArgumentNullException(nameof(view));
+            this.view = view;
 
-            this.model = model ?? throw new ArgumentNullException(nameof(model));
+            this.model = model;
 
             view.AddCatRequested += OnAddCat;
             view.UpdateCatRequested += OnUpdateCat;
@@ -52,12 +52,7 @@ namespace Presenter
                 if (!Validate(e, out int age, out double weight))
                     return;
 
-                model.AddCat(
-                    e.Name.Trim(),
-                    e.Breed.Trim(),
-                    age,
-                    weight,
-                    e.Color.Trim());
+                model.AddCat(e.Name.Trim(),e.Breed.Trim(),age,weight,e.Color.Trim());
 
                 view.ShowMessage("Кот успешно добавлен!");
                 view.ClearFields();
@@ -85,13 +80,7 @@ namespace Presenter
                 if (!Validate(e, out int age, out double weight))
                     return;
 
-                if (!model.UpdateCat(
-                    e.Id,
-                    e.Name.Trim(),
-                    e.Breed.Trim(),
-                    age,
-                    weight,
-                    e.Color.Trim()))
+                if (!model.UpdateCat(e.Id,e.Name.Trim(),e.Breed.Trim(),age,weight,e.Color.Trim()))
                 {
                     view.ShowError("Кот не найден!");
                     return;

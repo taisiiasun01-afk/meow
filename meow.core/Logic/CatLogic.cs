@@ -21,7 +21,7 @@ namespace meow.core.Logic
 
         public CatLogic(CatService catService)
         {
-            this.catService = catService ?? throw new ArgumentNullException(nameof(catService));
+            this.catService = catService;
         }
         /// <summary>
         /// добавить нового кота
@@ -31,12 +31,7 @@ namespace meow.core.Logic
         /// <param name="age">возраст</param>
         /// <param name="weight">вес</param>
         /// <param name="color">окрас</param>
-        public void AddCat(
-            string name,
-            string breed,
-            int age,
-            double weight,
-            string color)
+        public void AddCat(string name, string breed, int age, double weight, string color)
         {
             catService.AddCat(name, breed, age, weight, color);
             OnDataChanged();
@@ -91,9 +86,7 @@ namespace meow.core.Logic
         /// <returns>список</returns>
         public IReadOnlyList<CatDto> GetAllCats()
         {
-            return catService.GetAllCats()
-                .Select(ToDto)
-                .ToList();
+            return catService.GetAllCats().Select(ToDto).ToList();
         }
         /// <summary>
         /// Сгруппировать всех котов по породе
@@ -101,29 +94,20 @@ namespace meow.core.Logic
         /// <returns>список</returns>
         public IReadOnlyList<BreedGroupDto> GroupByBreed()
         {
-            return catService.GetAllCats()
-                .GroupBy(cat => cat.Breed)
-                .Select(group => new BreedGroupDto
+            return catService.GetAllCats().GroupBy(cat => cat.Breed).Select(group => new BreedGroupDto
                 {
                     Breed = group.Key,
                     Cats = group.Select(ToDto).ToList()
-                })
-                .OrderBy(group => group.Breed)
-                .ToList();
+                }).OrderBy(group => group.Breed).ToList();
         }
         /// <summary>
         /// Получить котов, вес которых больше указанного значения, в виде DTO
         /// </summary>
         /// <param name="minWeight">минимальный вес</param>
         /// <returns>список</returns>
-        public IReadOnlyList<CatDto> GetCatsHeavierThan(
-            double minWeight)
+        public IReadOnlyList<CatDto> GetCatsHeavierThan(double minWeight)
         {
-            return catService.GetAllCats()
-                .Where(cat => cat.Weight > minWeight)
-                .OrderByDescending(cat => cat.Weight)
-                .Select(ToDto)
-                .ToList();
+            return catService.GetAllCats().Where(cat => cat.Weight > minWeight).OrderByDescending(cat => cat.Weight).Select(ToDto).ToList();
         }
         /// <summary>
         /// Преобразует доменную модель в DTO

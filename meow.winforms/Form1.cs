@@ -99,9 +99,7 @@ namespace meow.winforms
         /// <param name="e"></param>
         private void btnDelete_Click(object sender, EventArgs e)
         {
-            DeleteCatRequested?.Invoke(
-                            this,
-                            new CatIdEventArgs(GetSelectedId()));
+            DeleteCatRequested?.Invoke(this, new CatIdEventArgs(GetSelectedId()));
         }
 
         /// <summary>
@@ -137,9 +135,7 @@ namespace meow.winforms
                 return;
             }
 
-            ShowHeavyCatsRequested?.Invoke(
-                this,
-                new CatWeightEventArgs(weight));
+            ShowHeavyCatsRequested?.Invoke(this, new CatWeightEventArgs(weight));
         }
         /// <summary>
         /// Отображает список котов в таблице
@@ -154,8 +150,7 @@ namespace meow.winforms
         /// Отображает сгруппированный по породам список котов в окне сообщения
         /// </summary>
         /// <param name="groups">список</param>
-        public void ShowBreedGroups(
-            IReadOnlyList<BreedGroupDto> groups)
+        public void ShowBreedGroups(IReadOnlyList<BreedGroupDto> groups)
         {
             if (groups.Count == 0)
             {
@@ -178,12 +173,7 @@ namespace meow.winforms
                 result.AppendLine();
             }
 
-            MessageBox.Show(
-                this,
-                result.ToString(),
-                "Группировка котов по породам",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
+            MessageBox.Show(this, result.ToString(), "Группировка котов по породам");
         }
         /// <summary>
         /// Отображает информационное сообщение
@@ -191,12 +181,7 @@ namespace meow.winforms
         /// <param name="message">текст сообщения</param>
         public void ShowMessage(string message)
         {
-            MessageBox.Show(
-                this,
-                message,
-                "Информация",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
+            MessageBox.Show(this, message,"Информация");
         }
         /// <summary>
         /// Отображает сообщение об ошибке
@@ -204,12 +189,7 @@ namespace meow.winforms
         /// <param name="message">текст ошибки</param>
         public void ShowError(string message)
         {
-            MessageBox.Show(
-                this,
-                message,
-                "Ошибка",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Warning);
+            MessageBox.Show(this, message, "Ошибка");
         }
         /// <summary>
         /// Очищает поля ввода
@@ -221,11 +201,6 @@ namespace meow.winforms
             txtAge.Clear();
             txtWeight.Clear();
             txtColor.Clear();
-        }
-
-        private void txtColor_TextChanged(object sender, EventArgs e)
-        {
-
         }
     }
 }

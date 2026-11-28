@@ -9,11 +9,6 @@ namespace meow.winforms
         /// Главная точка входа для приложения.
         /// </summary>
         [STAThread]
-        static void Main()
-        {
-            Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
-        }
         
           /// <summary>
           /// Создаёт главную форму.

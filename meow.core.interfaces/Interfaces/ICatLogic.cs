@@ -1,6 +1,4 @@
-﻿
-using meow.core.Models;
-using Shared;
+﻿using Shared;
 using System;
 using System.Collections.Generic;
 
@@ -20,12 +18,7 @@ namespace meow.core.Interfaces
         /// <param name="age">возраст</param>
         /// <param name="weight">вес</param>
         /// <param name="color">окрас</param>
-        void AddCat(
-            string name,
-            string breed,
-            int age,
-            double weight,
-            string color);
+        void AddCat(string name,string breed,int age,double weight,string color);
         /// <summary>
         /// обновление данных кота
         /// </summary>
@@ -35,13 +28,7 @@ namespace meow.core.Interfaces
         /// <param name="weight">вес</param>
         /// <param name="color">окрас</param>
         /// <returns>true, если кот найден и обновлен; false, если кот не найден</returns>
-        bool UpdateCat(
-            int id,
-            string name,
-            string breed,
-            int age,
-            double weight,
-            string color);
+        bool UpdateCat(int id,string name,string breed,int age,double weight,string color);
         /// <summary>
         /// удаление кота из бд
         /// </summary>

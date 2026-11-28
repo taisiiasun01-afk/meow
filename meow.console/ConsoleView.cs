@@ -70,13 +70,11 @@ namespace meow.console
                         break;
 
                     case "4":
-                        ShowAllCatsRequested?.Invoke(
-                            this, EventArgs.Empty);
+                        ShowAllCatsRequested?.Invoke(this, EventArgs.Empty);
                         break;
 
                     case "5":
-                        ShowBreedGroupsRequested?.Invoke(
-                            this, EventArgs.Empty);
+                        ShowBreedGroupsRequested?.Invoke(this, EventArgs.Empty);
                         break;
 
                     case "6":
@@ -134,9 +132,7 @@ namespace meow.console
 
             if (id > 0)
             {
-                DeleteCatRequested?.Invoke(
-                    this,
-                    new CatIdEventArgs(id));
+                DeleteCatRequested?.Invoke(this,new CatIdEventArgs(id));
             }
         }
         /// <summary>
@@ -146,19 +142,13 @@ namespace meow.console
         {
             Console.Write("\nВведите минимальный вес: ");
 
-            if (!double.TryParse(
-                Console.ReadLine(),
-                NumberStyles.Float,
-                CultureInfo.CurrentCulture,
-                out double weight) || weight < 0)
+            if (!double.TryParse(Console.ReadLine(),NumberStyles.Float,CultureInfo.CurrentCulture,out double weight) || weight < 0)
             {
                 ShowError("Некорректный вес!");
                 return;
             }
 
-            ShowHeavyCatsRequested?.Invoke(
-                this,
-                new CatWeightEventArgs(weight));
+            ShowHeavyCatsRequested?.Invoke(this,new CatWeightEventArgs(weight));
         }
         /// <summary>
         /// Читает с консоли данные о коте для добавления или обновления
@@ -182,13 +172,7 @@ namespace meow.console
             Console.Write("Окрас: ");
             string color = Console.ReadLine();
 
-            return new CatInputEventArgs(
-                id,
-                name,
-                breed,
-                age,
-                weight,
-                color);
+            return new CatInputEventArgs(id,name,breed,age,weight,color);
         }
         /// <summary>
         /// Читает Id кота с консоли и проверяет его корректность
@@ -265,9 +249,7 @@ namespace meow.console
         /// <param name="message">текст сообщения</param>
         public void ShowMessage(string message)
         {
-            Console.ForegroundColor = ConsoleColor.Green;
             Console.WriteLine("\n[ИНФОРМАЦИЯ] " + message);
-            Console.ResetColor();
         }
         /// <summary>
         /// Отображает сообщение об ошибке
@@ -275,9 +257,7 @@ namespace meow.console
         /// <param name="message">текст ошибки</param>
         public void ShowError(string message)
         {
-            Console.ForegroundColor = ConsoleColor.Red;
             Console.WriteLine("\n[ОШИБКА] " + message);
-            Console.ResetColor();
         }
         /// <summary>
         /// Очищает поля ввода
