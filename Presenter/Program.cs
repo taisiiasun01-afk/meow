@@ -8,6 +8,10 @@ namespace Presenter
 {
     internal static class Program
     {
+        /// <summary>
+        /// точка входа. выбирает режим работы по аргументу --console, иначе WinForms
+        /// </summary>
+        /// <param name="args">аргументы командной строки</param>
         [STAThread]
         private static void Main(string[] args)
         {
@@ -22,7 +26,9 @@ namespace Presenter
                 StartWinForms();
             }
         }
-
+        /// <summary>
+        /// консольный режим
+        /// </summary>
         private static void StartConsole()
         {
             Console.OutputEncoding = Encoding.UTF8;
@@ -36,7 +42,9 @@ namespace Presenter
 
             GC.KeepAlive(presenter);
         }
-
+        /// <summary>
+        /// режим винформ
+        /// </summary>
         private static void StartWinForms()
         {
             var view = WinFormsStarter.CreateForm();
