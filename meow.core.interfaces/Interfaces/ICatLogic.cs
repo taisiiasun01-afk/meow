@@ -9,7 +9,7 @@ namespace meow.core.Interfaces
         /// <summary>
         /// Событие, возникающее при изменении данных
         /// </summary>
-        event EventHandler DataChanged;
+        event EventHandler<CatsChangedEventArgs> DataChanged;
         /// <summary>
         /// добавить кота
         /// </summary>

@@ -165,16 +165,19 @@ namespace Presenter
             }
         }
         /// <summary>
-        /// Обработчик изменения данных в модели
+        /// Обработчик изменения данных в модели.
+        /// Получает обновлённый список котов через EventArgs
+        /// и передаёт его представлению.
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private void OnDataChanged(object sender, EventArgs e)
+        private void OnDataChanged(object sender, CatsChangedEventArgs e)
         {
-            RefreshView();
+            view.ShowCats(e.Cats);
         }
         /// <summary>
-        /// Обновляет представление, загружая полный список котов из модели
+        /// Загружает полный список котов из модели
+        /// и передаёт его представлению.
         /// </summary>
         private void RefreshView()
         {

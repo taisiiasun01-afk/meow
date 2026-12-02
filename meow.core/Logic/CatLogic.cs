@@ -17,7 +17,7 @@ namespace meow.core.Logic
         /// <summary>
         /// Событие, сообщающее об изменении данных
         /// </summary>
-        public event EventHandler DataChanged;
+        public event EventHandler<CatsChangedEventArgs> DataChanged;
 
         public CatLogic(CatService catService)
         {
@@ -131,7 +131,7 @@ namespace meow.core.Logic
         /// </summary>
         private void OnDataChanged()
         {
-            DataChanged?.Invoke(this, EventArgs.Empty);
+            DataChanged?.Invoke(this,new CatsChangedEventArgs(GetAllCats()));
         }
     }
 }

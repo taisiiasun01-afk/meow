@@ -45,6 +45,7 @@
     <Compile Include="CatDto.cs" />
     <Compile Include="CatIdEventArgs.cs" />
     <Compile Include="CatInputEventArgs.cs" />
+    <Compile Include="CatsChangedEventArgs.cs" />
     <Compile Include="ICatView.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
