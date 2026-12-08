@@ -2,7 +2,6 @@
             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
             xmlns:local="clr-namespace:Meow.Views"
-            Title="Редактор котов"
             Height="650"
             Width="1050">
 
@@ -19,8 +18,6 @@
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="280"/>
         </Grid.ColumnDefinitions>
-
-        <!-- СПИСОК КОТОВ -->
 
         <Border Grid.Row="0"
                 Grid.Column="0"
@@ -47,7 +44,6 @@
             </DockPanel>
         </Border>
 
-        <!-- ИЗОБРАЖЕНИЕ КОТА -->
 
         <Border Grid.Row="0"
                 Grid.Column="1"
@@ -57,12 +53,6 @@
                 BorderThickness="1">
 
             <Grid>
-
-                <TextBlock Text="🐱"
-                           FontSize="110"
-                           HorizontalAlignment="Center"
-                           VerticalAlignment="Center"/>
-
                 <TextBlock Text="{Binding SelectedCat.Name,
                                   TargetNullValue='Выберите кота',
                                   FallbackValue='Выберите кота'}"
@@ -74,8 +64,6 @@
 
             </Grid>
         </Border>
-
-        <!-- ХАРАКТЕРИСТИКИ -->
 
         <Border Grid.Row="0"
                 Grid.Column="2"
@@ -166,7 +154,6 @@
             </WrapPanel>
         </Border>
 
-        <!-- ПОИСК ПО ВЕСУ И РЕЗУЛЬТАТЫ -->
 
         <Border Grid.Row="2"
                 Grid.Column="0"
