@@ -9,7 +9,7 @@ using System.Windows;
 
 namespace Meow.Views
 {
-    public sealed class ViewManager
+    public  class ViewManager
     {
         private readonly ViewModelManager viewModelManager;
 
