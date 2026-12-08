@@ -7,6 +7,9 @@ using System.Windows;
 
 namespace Meow.Views
 {
+    /// <summary>
+    /// Базовый класс представления приложения
+    /// </summary>
     public class View : Window
     {
     }

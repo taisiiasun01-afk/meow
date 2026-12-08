@@ -16,8 +16,16 @@ using System.Windows.Shapes;
 
 namespace Meow.Views
 {
+    /// <summary>
+    /// Класс главного окна приложения
+    /// Наследуется от базового класса View и отвечает за отображение
+    /// пользовательского интерфейса редактора котов
+    /// </summary>
     public partial class MainWindow : View
     {
+        /// <summary>
+        /// Инициализирует новый экземпляр главного окна
+        /// </summary>
         public MainWindow()
         {
             InitializeComponent();

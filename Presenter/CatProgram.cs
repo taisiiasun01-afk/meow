@@ -9,8 +9,18 @@ using System;
 
 namespace Presenter
 {
+    /// <summary>
+    /// класс для создания объектов бизнес-логики и Presenter
+    /// </summary>
     public static class CatProgram
     {
+        /// <summary>
+        /// Создаёт модель для работы с данными о котах.
+        /// Проверяет подключение к базе данных, создаёт репозиторий,
+        /// сервис и объект бизнес-логики
+        /// </summary>
+        /// <returns>Объект, реализующий интерфейс ICatLogic</returns>
+        /// <exception cref="Exception">возникает если нет подключения к бд</exception>
         public static ICatLogic CreateModel()
         {
             using (var context = new CatsContext())
@@ -27,7 +37,12 @@ namespace Presenter
 
             return model;
         }
-
+        /// <summary>
+        ///  Создаёт Presenter для взаимодействия представления
+        /// с бизнес-логикой приложения
+        /// </summary>
+        /// <param name="view">Представление, реализующее интерфейс ICatView</param>
+        /// <returns>созданный объект</returns>
         public static CatPresenter Create(ICatView view)
         {
             ICatLogic model = CreateModel();
