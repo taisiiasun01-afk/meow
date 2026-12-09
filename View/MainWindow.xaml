@@ -101,9 +101,7 @@
 
             </StackPanel>
         </Border>
-
-        <!-- КНОПКИ УПРАВЛЕНИЯ -->
-
+        
         <Border Grid.Row="1"
                 Grid.Column="0"
                 Grid.ColumnSpan="3"

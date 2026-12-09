@@ -23,9 +23,9 @@ namespace Presenter.ViewModels
         private string color;
         private string statusMessage;
         private string groupsText;
+        private string heavyWeight;
 
-        public BindingList<CatDto> Cats { get; }
-            = new BindingList<CatDto>();
+        public BindingList<CatDto> Cats { get; } = new BindingList<CatDto>();
 
         public CatDto SelectedCat
         {
@@ -81,6 +81,15 @@ namespace Presenter.ViewModels
             get => groupsText;
             set { groupsText = value; OnPropertyChanged(); }
         }
+        public string HeavyWeight
+        {
+            get => heavyWeight;
+            set
+            {
+                heavyWeight = value;
+                OnPropertyChanged();
+            }
+        }
 
         public RelayCommand AddCommand { get; }
         public RelayCommand UpdateCommand { get; }
@@ -88,6 +97,7 @@ namespace Presenter.ViewModels
         public RelayCommand ClearCommand { get; }
         public RelayCommand ShowAllCommand { get; }
         public RelayCommand GroupCommand { get; }
+        public RelayCommand HeavyCommand { get; }
 
         public CatViewModel(ICatLogic model)
         {
@@ -99,15 +109,14 @@ namespace Presenter.ViewModels
             ClearCommand = new RelayCommand(ClearFields);
             ShowAllCommand = new RelayCommand(Refresh);
             GroupCommand = new RelayCommand(ShowGroups);
+            HeavyCommand = new RelayCommand(FindHeavyCats);
 
             model.DataChanged += OnDataChanged;
 
             Refresh();
         }
 
-        private void OnDataChanged(
-            object sender,
-            CatsChangedEventArgs e)
+        private void OnDataChanged(object sender,CatsChangedEventArgs e)
         {
             int? selectedId = SelectedCat?.Id;
 
@@ -154,13 +163,11 @@ namespace Presenter.ViewModels
             }
             catch (Exception ex)
             {
-                StatusMessage = ex.Message;
+                StatusMessage = ex.GetBaseException().Message;
             }
         }
 
-        private bool Validate(
-            out int parsedAge,
-            out double parsedWeight)
+        private bool Validate(out int parsedAge,out double parsedWeight)
         {
             parsedAge = 0;
             parsedWeight = 0;
@@ -173,19 +180,13 @@ namespace Presenter.ViewModels
                 return false;
             }
 
-            if (!int.TryParse(Age, out parsedAge) ||
-                parsedAge < 0)
+            if (!int.TryParse(Age, out parsedAge) ||parsedAge < 0)
             {
                 StatusMessage = "Некорректный возраст!";
                 return false;
             }
 
-            if (!double.TryParse(
-                Weight,
-                NumberStyles.Float,
-                CultureInfo.CurrentCulture,
-                out parsedWeight) ||
-                parsedWeight <= 0)
+            if (!double.TryParse(Weight,NumberStyles.Float,CultureInfo.CurrentCulture,out parsedWeight) ||parsedWeight <= 0)
             {
                 StatusMessage = "Некорректный вес!";
                 return false;
@@ -318,21 +319,54 @@ namespace Presenter.ViewModels
 
                 foreach (var group in groups)
                 {
-                    GroupsText +=
-                        "Порода: " + group.Breed +
-                        " (" + group.Count + ")" +
-                        Environment.NewLine;
+                    GroupsText +="Порода: " + group.Breed +" (" + group.Count + ")" +Environment.NewLine;
 
                     foreach (var cat in group.Cats)
                     {
-                        GroupsText += "   " + cat.Name +
-                            Environment.NewLine;
+                        GroupsText += "   " + cat.Name +Environment.NewLine;
                     }
 
                     GroupsText += Environment.NewLine;
                 }
 
                 StatusMessage = "Группировка выполнена.";
+            }
+            catch (Exception ex)
+            {
+                StatusMessage = ex.Message;
+            }
+        }
+        private void FindHeavyCats()
+        {
+            double minWeight;
+
+            if (!double.TryParse(
+                HeavyWeight,
+                NumberStyles.Float,
+                CultureInfo.CurrentCulture,
+                out minWeight) || minWeight < 0)
+            {
+                StatusMessage = "Введите корректный минимальный вес!";
+                return;
+            }
+
+            try
+            {
+                var cats = model.GetAllCats()
+                    .Where(cat => cat.Weight >= minWeight)
+                    .ToList();
+
+                Cats.RaiseListChangedEvents = false;
+                Cats.Clear();
+
+                foreach (var cat in cats)
+                    Cats.Add(cat);
+
+                Cats.RaiseListChangedEvents = true;
+                Cats.ResetBindings();
+
+                SelectedCat = null;
+                StatusMessage = "Найдено котов: " + cats.Count;
             }
             catch (Exception ex)
             {

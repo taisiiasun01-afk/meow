@@ -25,5 +25,9 @@ namespace DataAccessLayer.EF
                 optionsBuilder.UseSqlServer(DatabaseSettings.ConnectionString);
             }
         }
+        public bool TestConnection()
+        {
+            return Database.CanConnect();
+        }
     }
 }

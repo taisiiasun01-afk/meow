@@ -1,9 +1,11 @@
 ﻿using DataAccessLayer.EF;
-using meow.core.Logic;
-using meow.core.Models;
 using meow.core;
 using meow.core.Interfaces;
+using meow.core.Logic;
+using meow.core.Models;
+using Microsoft.EntityFrameworkCore;
 using Shared;
+using System;
 
 namespace Presenter
 {
@@ -11,6 +13,12 @@ namespace Presenter
     {
         public static ICatLogic CreateModel()
         {
+            using (var context = new CatsContext())
+            {
+                if (!context.Database.CanConnect())
+                    throw new Exception("Нет подключения к CatsDatabase");
+            }
+
             var repository = new EntityRepository<Cat>();
 
             var service = new CatService(repository);

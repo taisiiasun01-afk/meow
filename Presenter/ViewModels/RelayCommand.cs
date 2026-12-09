@@ -12,9 +12,7 @@ namespace Presenter.ViewModels
         private readonly Action execute;
         private readonly Func<bool> canExecute;
 
-        public RelayCommand(
-            Action execute,
-            Func<bool> canExecute = null)
+        public RelayCommand(Action execute,Func<bool> canExecute = null)
         {
             this.execute = execute;
             this.canExecute = canExecute;
