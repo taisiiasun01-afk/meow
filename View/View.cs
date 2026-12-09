@@ -9,5 +9,10 @@ namespace Meow.Views
 {
     public class View : Window
     {
+        public object ViewModel
+        {
+            get => DataContext;
+            set => DataContext = value;
+        }
     }
 }

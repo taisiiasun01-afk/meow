@@ -113,7 +113,6 @@ namespace Presenter.ViewModels
 
             model.DataChanged += OnDataChanged;
 
-            Refresh();
         }
 
         private void OnDataChanged(object sender,CatsChangedEventArgs e)
