@@ -5,27 +5,26 @@ using meow.core;
 using meow.core.Interfaces;
 using Shared;
 
-
 namespace Presenter
 {
     public static class CatProgram
     {
-        /// <summary>
-        /// Создает Presenter, связывая View и Model
-        /// </summary>
-        /// <param name="view">Реализация View</param>
-        /// <returns>Готовый Presenter</returns>
-        public static CatPresenter Create(ICatView view)
+        public static ICatLogic CreateModel()
         {
-            
             var repository = new EntityRepository<Cat>();
 
             var service = new CatService(repository);
 
             ICatLogic model = new CatLogic(service);
 
+            return model;
+        }
+
+        public static CatPresenter Create(ICatView view)
+        {
+            ICatLogic model = CreateModel();
+
             return new CatPresenter(view, model);
         }
     }
 }
-
