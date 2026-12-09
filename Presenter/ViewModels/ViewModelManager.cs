@@ -12,31 +12,14 @@ namespace Presenter.ViewModels
     {
         private readonly ICatLogic model;
 
-        public event EventHandler<ViewModelReadyEventArgs> ViewModelReady;
-
         public ViewModelManager(ICatLogic model)
         {
             this.model = model;
         }
 
-        public void CreateCatViewModel()
+        public CatViewModel CreateCatViewModel()
         {
-            var viewModel = new CatViewModel(model);
-
-            viewModel.Ready += OnViewModelReady;
-            viewModel.Initialize();
-        }
-
-        private void OnViewModelReady(object sender, EventArgs e)
-        {
-            var viewModel = sender as ViewModel;
-
-            if (viewModel == null)
-                return;
-
-            ViewModelReady?.Invoke(
-                this,
-                new ViewModelReadyEventArgs(viewModel));
+            return new CatViewModel(model);
         }
     }
 }

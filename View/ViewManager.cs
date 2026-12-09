@@ -1,5 +1,4 @@
-﻿using meow.core.Interfaces;
-using Presenter.ViewModels;
+﻿using Presenter.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,36 +8,26 @@ using System.Windows;
 
 namespace Meow.Views
 {
-    public  class ViewManager
+    public sealed class ViewManager
     {
         private readonly ViewModelManager viewModelManager;
 
-        public ViewManager(ICatLogic model)
+        public ViewManager(ViewModelManager viewModelManager)
         {
-            viewModelManager = new ViewModelManager(model);
-            viewModelManager.ViewModelReady += OnViewModelReady;
+            this.viewModelManager = viewModelManager;
         }
 
         public void Start()
         {
-            viewModelManager.CreateCatViewModel();
-        }
+            var viewModel = viewModelManager.CreateCatViewModel();
 
-        private void OnViewModelReady(
-            object sender,
-            ViewModelReadyEventArgs e)
-        {
-            ShowView(e.ViewModel);
-        }
+            var window = new MainWindow();
 
-        private void ShowView(ViewModel viewModel)
-        {
-            var view = new MainWindow();
+            window.DataContext = viewModel;
 
-            view.ViewModel = viewModel;
+            Application.Current.MainWindow = window;
 
-            Application.Current.MainWindow = view;
-            view.Show();
+            window.Show();
         }
     }
 }
