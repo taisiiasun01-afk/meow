@@ -19,11 +19,9 @@ namespace Meow.Views
 
             var model = CatProgram.CreateModel();
 
-            var viewModelManager =
-                new ViewModelManager(model);
+            var viewModelManager =new ViewModelManager(model);
 
-            var viewManager =
-                new ViewManager(viewModelManager);
+            var viewManager =new ViewManager(viewModelManager);
 
             viewManager.Start();
         }
