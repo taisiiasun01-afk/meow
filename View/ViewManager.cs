@@ -5,7 +5,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
-
 namespace Meow.Views
 {
     /// <summary>
@@ -14,33 +13,33 @@ namespace Meow.Views
     /// </summary>
     public class ViewManager
     {
-        /// <summary>
-        /// Хранит объект ViewModelManager,
-        /// отвечающий за создание моделей представления
-        /// </summary>
-        private readonly ViewModelManager viewModelManager;
-        /// <summary>
-        /// Инициализирует новый экземпляр класса ViewManager
-        /// </summary>
-        /// <param name="viewModelManager">Объект для управления созданием ViewModel</param>
-        public ViewManager(ViewModelManager viewModelManager)
+
+        public void ShowView(ViewKey key, ViewModel viewModel)
         {
-            this.viewModelManager = viewModelManager;
-        }
-        /// <summary>
-        /// Создаёт главное окно приложения
-        /// </summary>
-        public void Start()
-        {
-            var viewModel = viewModelManager.CreateCatViewModel();
+            if (viewModel == null) throw new ArgumentNullException(nameof(viewModel));
 
-            var window = new MainWindow();
+            Window window = null;
 
-            window.DataContext = viewModel;
+            if (key == ViewKey.Main)
+            {
+                window = new MainWindow();
+                window.DataContext = viewModel;
 
-            Application.Current.MainWindow = window;
+                Application.Current.MainWindow = window;
+                window.Show();
+            }
+            else if (key == ViewKey.Grouping)
+            {
+                window = new GroupingWindow();
+                window.DataContext = viewModel;
 
-            window.Show();
+                window.Owner = Application.Current.MainWindow;
+                window.ShowDialog();
+            }
+            else
+            {
+                throw new ArgumentException("Неизвестный ключ", nameof(key));
+            }
         }
     }
 }
