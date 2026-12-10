@@ -2,13 +2,11 @@
 using Presenter;
 using Presenter.ViewModels;
 
-
-namespace View.Base
+namespace Meow.Views
 {
     public partial class App : Application
     {
-        protected override void OnStartup(
-            StartupEventArgs e)
+        protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
 

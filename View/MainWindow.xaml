@@ -1,14 +1,10 @@
-﻿<base:View x:Class="View.MainWindow"
-           xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-           xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-           xmlns:base="clr-namespace:Meow.Views;assembly=View"
-           Title="Редактор котов"
-           Height="650"
-           Width="1050"
-           MinHeight="550"
-           MinWidth="850"
-           WindowStartupLocation="CenterScreen"
-           Background="#D6D6D6">
+﻿<local:View x:Class="Meow.Views.MainWindow"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:local="clr-namespace:Meow.Views"
+            Title="Редактор котов"
+            Height="650"
+            Width="1050">
 
     <Grid Margin="10">
 
@@ -68,7 +64,8 @@
                            VerticalAlignment="Center"/>
 
                 <TextBlock Text="{Binding SelectedCat.Name,
-                           TargetNullValue=Выберите кота}"
+                                  TargetNullValue='Выберите кота',
+                                  FallbackValue='Выберите кота'}"
                            FontSize="22"
                            FontWeight="Bold"
                            HorizontalAlignment="Center"
@@ -95,34 +92,29 @@
                            Margin="0,0,0,15"/>
 
                 <TextBlock Text="Кличка"/>
-                <TextBox Text="{Binding Name,
-                    UpdateSourceTrigger=PropertyChanged}"
+                <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
                          Margin="0,3,0,10"/>
 
                 <TextBlock Text="Порода"/>
-                <TextBox Text="{Binding Breed,
-                    UpdateSourceTrigger=PropertyChanged}"
+                <TextBox Text="{Binding Breed, UpdateSourceTrigger=PropertyChanged}"
                          Margin="0,3,0,10"/>
 
                 <TextBlock Text="Возраст"/>
-                <TextBox Text="{Binding Age,
-                    UpdateSourceTrigger=PropertyChanged}"
+                <TextBox Text="{Binding Age, UpdateSourceTrigger=PropertyChanged}"
                          Margin="0,3,0,10"/>
 
                 <TextBlock Text="Вес (кг)"/>
-                <TextBox Text="{Binding Weight,
-                    UpdateSourceTrigger=PropertyChanged}"
+                <TextBox Text="{Binding Weight, UpdateSourceTrigger=PropertyChanged}"
                          Margin="0,3,0,10"/>
 
                 <TextBlock Text="Окрас"/>
-                <TextBox Text="{Binding Color,
-                    UpdateSourceTrigger=PropertyChanged}"
+                <TextBox Text="{Binding Color, UpdateSourceTrigger=PropertyChanged}"
                          Margin="0,3,0,10"/>
 
             </StackPanel>
         </Border>
 
-        <!-- КНОПКИ -->
+        <!-- КНОПКИ УПРАВЛЕНИЯ -->
 
         <Border Grid.Row="1"
                 Grid.Column="0"
@@ -174,7 +166,7 @@
             </WrapPanel>
         </Border>
 
-        <!-- РЕЗУЛЬТАТ ГРУППИРОВКИ И СООБЩЕНИЯ -->
+        <!-- ПОИСК ПО ВЕСУ И РЕЗУЛЬТАТЫ -->
 
         <Border Grid.Row="2"
                 Grid.Column="0"
@@ -187,6 +179,23 @@
 
             <StackPanel>
 
+                <DockPanel Margin="0,0,0,8">
+
+                    <TextBlock Text="Минимальный вес (кг):"
+                               VerticalAlignment="Center"
+                               Margin="0,0,8,0"/>
+
+                    <TextBox Text="{Binding HeavyWeight,
+                                    UpdateSourceTrigger=PropertyChanged}"
+                             Width="100"
+                             Margin="0,0,8,0"/>
+
+                    <Button Content="Найти котов"
+                            Command="{Binding HeavyCommand}"
+                            Padding="12,4"/>
+
+                </DockPanel>
+
                 <TextBlock Text="{Binding StatusMessage}"
                            FontWeight="Bold"
                            Margin="0,0,0,5"/>
@@ -198,4 +207,5 @@
         </Border>
 
     </Grid>
-</base:View>
+
+</local:View>

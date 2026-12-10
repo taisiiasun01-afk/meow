@@ -1,53 +1,34 @@
-﻿using System;
+﻿using Presenter.ViewModels;
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
-using Presenter.ViewModels;
+using System.Threading.Tasks;
+using System.Windows;
 
-namespace View
+namespace Meow.Views
 {
-    public class ViewManager
+    public sealed class ViewManager
     {
-        private readonly Dictionary<ViewModel, View>
-            views = new Dictionary<ViewModel, View>();
-
         private readonly ViewModelManager viewModelManager;
 
-        public ViewManager(
-            ViewModelManager viewModelManager)
+        public ViewManager(ViewModelManager viewModelManager)
         {
             this.viewModelManager = viewModelManager;
-
-            viewModelManager.ViewModelReady +=
-                OnViewModelReady;
         }
 
         public void Start()
         {
-            viewModelManager.Start();
-        }
+            var viewModel =
+                viewModelManager.CreateCatViewModel();
 
-        private void OnViewModelReady(
-            object sender,
-            ViewModelReadyEventArgs e)
-        {
-            ViewModel viewModel = e.ViewModel;
+            var window = new MainWindow();
 
-            View view;
+            window.DataContext = viewModel;
 
-            if (viewModel is CatViewModel)
-            {
-                view = new MainWindow();
-            }
-            else
-            {
-                return;
-            }
+            Application.Current.MainWindow = window;
 
-            views.Add(viewModel, view);
-
-            view.DataContext = viewModel;
-
-            view.Show();
+            window.Show();
         }
     }
 }
