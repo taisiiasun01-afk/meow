@@ -506,8 +506,8 @@ namespace Presenter.ViewModels
                 }
 
                 StatusMessage = "Группировка выполнена.";
-
                 viewModelManager.OpenGrouping(GroupsText);
+                GroupsText = "";
             }
             catch (Exception ex)
             {
