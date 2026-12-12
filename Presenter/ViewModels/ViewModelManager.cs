@@ -1,36 +1,66 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using meow.core.Interfaces;
+﻿using meow.core.Interfaces;
+using System;
 
 namespace Presenter.ViewModels
 {
     /// <summary>
-    /// Класс для управления созданием объектов ViewModel
+    /// Управляет созданием и жизненным циклом ViewModel.
+    /// Сообщает ViewManager об открытии и закрытии представлений.
     /// </summary>
-    public class ViewModelManager
+    public class ViewModelManager : IViewModelManager
     {
         /// <summary>
-        /// Хранит объект бизнес-логики для работы с данными о котах
+        /// Хранит модель бизнес-логики.
         /// </summary>
         private readonly ICatLogic model;
+
         /// <summary>
-        /// Инициализирует новый экземпляр класса ViewModelManager
+        /// Возникает при открытии ViewModel.
         /// </summary>
-        /// <param name="model">Объект бизнес-логики, реализующий интерфейс ICatLogic</param>
+        public event Action<ViewModel> ViewModelOpened;
+
+        /// <summary>
+        /// Возникает при закрытии ViewModel.
+        /// </summary>
+        public event Action<ViewModel> ViewModelClosed;
+
+        /// <summary>
+        /// Инициализирует менеджер ViewModel.
+        /// </summary>
+        /// <param name="model">Модель бизнес-логики.</param>
         public ViewModelManager(ICatLogic model)
         {
             this.model = model;
         }
+
         /// <summary>
-        /// Создаёт новую ViewModel для управления данными о котах
+        /// Создаёт и открывает главную ViewModel.
         /// </summary>
-        /// <returns>Созданный объект CatViewModel</returns>
-        public CatViewModel CreateCatViewModel()
+        public void OpenMain()
         {
-            return new CatViewModel(model);
+            var viewModel = new CatViewModel(model, this);
+
+            ViewModelOpened?.Invoke(viewModel);
+        }
+
+        /// <summary>
+        /// Создаёт и открывает ViewModel группировки.
+        /// </summary>
+        /// <param name="groupsText">Результаты группировки.</param>
+        public void OpenGrouping(string groupsText)
+        {
+            var viewModel = new GroupingViewModel(groupsText);
+
+            ViewModelOpened?.Invoke(viewModel);
+        }
+
+        /// <summary>
+        /// Сообщает о закрытии ViewModel.
+        /// </summary>
+        /// <param name="viewModel">Закрываемая ViewModel.</param>
+        public void Close(ViewModel viewModel)
+        {
+            ViewModelClosed?.Invoke(viewModel);
         }
     }
 }

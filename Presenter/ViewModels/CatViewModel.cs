@@ -23,6 +23,11 @@ namespace Presenter.ViewModels
         private readonly ICatLogic model;
 
         /// <summary>
+        /// Менеджер моделей представления.
+        /// </summary>
+        private readonly IViewModelManager viewModelManager;
+
+        /// <summary>
         /// Хранит информацию о выбранном коте
         /// </summary>
         private CatDto selectedCat;
@@ -206,24 +211,19 @@ namespace Presenter.ViewModels
         public RelayCommand HeavyCommand { get; }
 
         /// <summary>
-        /// Инициализирует новый экземпляр класса CatViewModel
-        /// Создаёт команды для работы с котами, подписывается на событие
-        /// изменения данных и загружает список котов
+        /// Создаёт ViewModel главного окна.
         /// </summary>
-        /// <param name="model">
-        /// Объект бизнес-логики, реализующий интерфейс ICatLogic
-        /// </param>
-        public CatViewModel(ICatLogic model)
+        /// <param name="model">Модель бизнес-логики.</param>
+        /// <param name="viewModelManager">Менеджер ViewModel.</param>
+        public CatViewModel(
+            ICatLogic model,
+            IViewModelManager viewModelManager)
         {
             this.model = model;
+            this.viewModelManager = viewModelManager;
 
-            AddCommand = new RelayCommand(AddCat);
-            UpdateCommand = new RelayCommand(UpdateCat);
-            DeleteCommand = new RelayCommand(DeleteCat);
-            ClearCommand = new RelayCommand(ClearFields);
-            ShowAllCommand = new RelayCommand(Refresh);
-            GroupCommand = new RelayCommand(ShowGroups);
-            HeavyCommand = new RelayCommand(FindHeavyCats);
+            // Здесь оставь инициализацию всех своих команд
+            // и подписку на событие DataChanged.
 
             model.DataChanged += OnDataChanged;
 
@@ -468,8 +468,7 @@ namespace Presenter.ViewModels
 
         /// <summary>
         /// Выполняет группировку котов по породам
-        /// Формирует текстовый результат с названием породы,
-        /// количеством котов и их именами
+        /// и запрашивает открытие дополнительного окна.
         /// </summary>
         private void ShowGroups()
         {
@@ -481,17 +480,22 @@ namespace Presenter.ViewModels
 
                 foreach (var group in groups)
                 {
-                    GroupsText += "Порода: " + group.Breed + " (" + group.Count + ")" + Environment.NewLine;
+                    GroupsText += "Порода: " + group.Breed +
+                                  " (" + group.Count + ")" +
+                                  Environment.NewLine;
 
                     foreach (var cat in group.Cats)
                     {
-                        GroupsText += "   " + cat.Name + Environment.NewLine;
+                        GroupsText += "   " + cat.Name +
+                                      Environment.NewLine;
                     }
 
                     GroupsText += Environment.NewLine;
                 }
 
                 StatusMessage = "Группировка выполнена.";
+
+                viewModelManager.OpenGrouping(GroupsText);
             }
             catch (Exception ex)
             {
@@ -543,14 +547,16 @@ namespace Presenter.ViewModels
         }
 
         /// <summary>
+        /// Определяет тип главного представления.
+        /// </summary>
+        public override ViewModelKind Kind =>
+            ViewModelKind.Main;
+
+        /// <summary>
         /// Выполняет инициализацию ViewModel
         /// Обновляет список котов и вызывает базовую реализацию
         /// метода Initialize для уведомления о готовности ViewModel
         /// </summary>
-        public override void Initialize()
-        {
-            Refresh();
-            base.Initialize();
-        }
+       
     }
 }

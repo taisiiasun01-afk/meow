@@ -224,8 +224,12 @@
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ViewModels\CatViewModel.cs" />
+    <Compile Include="ViewModels\GroupingViewModel.cs" />
+    <Compile Include="ViewModels\IViewManager.cs" />
+    <Compile Include="ViewModels\IViewModelManager.cs" />
     <Compile Include="ViewModels\RelayCommand.cs" />
     <Compile Include="ViewModels\ViewModel.cs" />
+    <Compile Include="ViewModels\ViewModelKind.cs" />
     <Compile Include="ViewModels\ViewModelManager.cs" />
     <Compile Include="ViewModels\ViewModelReadyEventArgs.cs" />
   </ItemGroup>

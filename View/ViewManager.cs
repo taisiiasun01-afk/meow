@@ -1,46 +1,137 @@
-﻿using Presenter.ViewModels;
+﻿using Presenter;
+using Presenter.ViewModels;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 
 namespace Meow.Views
 {
     /// <summary>
-    /// Класс для управления созданием и запуском представления приложения.
-    /// Связывает главное окно с соответствующей ViewModel
+    /// Менеджер представлений.
+    /// Сам создаёт ViewModelManager, регистрирует окна
+    /// и по событиям ViewModelManager создаёт и закрывает представления.
     /// </summary>
-    public class ViewManager
+    public sealed class ViewManager
     {
         /// <summary>
-        /// Хранит объект ViewModelManager,
-        /// отвечающий за создание моделей представления
+        /// Менеджер моделей представления.
         /// </summary>
-        private readonly ViewModelManager viewModelManager;
+        private readonly IViewModelManager viewModelManager;
+
         /// <summary>
-        /// Инициализирует новый экземпляр класса ViewManager
+        /// Хранит фабрики создания окон.
         /// </summary>
-        /// <param name="viewModelManager">Объект для управления созданием ViewModel</param>
-        public ViewManager(ViewModelManager viewModelManager)
+        private readonly Dictionary<ViewModelKind, Func<View>> factories =
+            new Dictionary<ViewModelKind, Func<View>>();
+
+        /// <summary>
+        /// Связывает ViewModel с соответствующим окном.
+        /// </summary>
+        private readonly Dictionary<ViewModel, View> viewByViewModel =
+            new Dictionary<ViewModel, View>();
+
+        /// <summary>
+        /// Создаёт менеджер ViewModel, регистрирует окна
+        /// и подписывается на события менеджера.
+        /// </summary>
+        public ViewManager()
         {
-            this.viewModelManager = viewModelManager;
+            var model = CatProgram.CreateModel();
+
+            viewModelManager = new ViewModelManager(model);
+
+            viewModelManager.ViewModelOpened += ShowView;
+            viewModelManager.ViewModelClosed += CloseView;
+
+            RegisterViews();
         }
+
         /// <summary>
-        /// Создаёт главное окно приложения
+        /// Запускает приложение.
         /// </summary>
         public void Start()
         {
-            var viewModel = viewModelManager.CreateCatViewModel();
+            viewModelManager.OpenMain();
+        }
 
-            var window = new MainWindow();
+        /// <summary>
+        /// Регистрирует соответствия между типами ViewModel и окнами.
+        /// </summary>
+        private void RegisterViews()
+        {
+            factories[ViewModelKind.Main] =
+                () => new MainWindow();
 
-            window.DataContext = viewModel;
+            factories[ViewModelKind.Grouping] =
+                () => new GroupingWindow();
+        }
 
-            Application.Current.MainWindow = window;
+        /// <summary>
+        /// Единственный метод создания представлений.
+        /// Создаёт окно для ViewModel, назначает DataContext
+        /// и отображает его.
+        /// </summary>
+        /// <param name="viewModel">ViewModel, для которой создаётся окно.</param>
+        private void ShowView(ViewModel viewModel)
+        {
+            if (viewModel == null)
+                throw new ArgumentNullException(nameof(viewModel));
 
-            window.Show();
+            if (!factories.TryGetValue(viewModel.Kind, out var factory))
+            {
+                throw new InvalidOperationException(
+                    $"Для вида {viewModel.Kind} не зарегистрировано окно.");
+            }
+
+            View view = factory();
+
+            view.DataContext = viewModel;
+
+            view.Closed += (sender, args) =>
+                OnClosedByUser(viewModel);
+
+            viewByViewModel.Add(viewModel, view);
+
+            Window owner = Application.Current.MainWindow;
+
+            if (viewModel.Kind == ViewModelKind.Main)
+            {
+                Application.Current.MainWindow = view;
+            }
+            else if (owner != null && owner.IsVisible)
+            {
+                view.Owner = owner;
+                view.WindowStartupLocation =
+                    WindowStartupLocation.CenterOwner;
+            }
+
+            view.Show();
+        }
+
+        /// <summary>
+        /// Закрывает окно, соответствующее указанной ViewModel.
+        /// </summary>
+        /// <param name="viewModel">Закрываемая ViewModel.</param>
+        private void CloseView(ViewModel viewModel)
+        {
+            if (viewByViewModel.TryGetValue(viewModel, out var view))
+            {
+                viewByViewModel.Remove(viewModel);
+                view.Close();
+            }
+        }
+
+        /// <summary>
+        /// Обрабатывает закрытие окна пользователем.
+        /// Сообщает ViewModelManager о закрытии ViewModel.
+        /// </summary>
+        /// <param name="viewModel">Закрытая ViewModel.</param>
+        private void OnClosedByUser(ViewModel viewModel)
+        {
+            if (viewByViewModel.Remove(viewModel))
+            {
+                viewModelManager.Close(viewModel);
+            }
         }
     }
 }
