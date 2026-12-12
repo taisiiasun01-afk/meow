@@ -215,6 +215,7 @@ namespace Presenter.ViewModels
         /// </summary>
         /// <param name="model">Модель бизнес-логики.</param>
         /// <param name="viewModelManager">Менеджер ViewModel.</param>
+
         public CatViewModel(
             ICatLogic model,
             IViewModelManager viewModelManager)
@@ -222,13 +223,22 @@ namespace Presenter.ViewModels
             this.model = model;
             this.viewModelManager = viewModelManager;
 
-            // Здесь оставь инициализацию всех своих команд
-            // и подписку на событие DataChanged.
+            // Инициализация команд
+            AddCommand = new RelayCommand(AddCat);
+            UpdateCommand = new RelayCommand(UpdateCat);
+            DeleteCommand = new RelayCommand(DeleteCat);
+            ClearCommand = new RelayCommand(ClearFields);
+            ShowAllCommand = new RelayCommand(Refresh);
+            GroupCommand = new RelayCommand(ShowGroups);
+            HeavyCommand = new RelayCommand(FindHeavyCats);
 
+            // Подписка на изменение данных
             model.DataChanged += OnDataChanged;
 
+            // Первоначальная загрузка списка котов
             Refresh();
         }
+
 
         /// <summary>
         /// Обрабатывает событие изменения данных о котах
@@ -459,6 +469,8 @@ namespace Presenter.ViewModels
         /// </summary>
         private void ClearFields()
         {
+            SelectedCat = null;
+
             Name = "";
             Breed = "";
             Age = "";
@@ -552,11 +564,7 @@ namespace Presenter.ViewModels
         public override ViewModelKind Kind =>
             ViewModelKind.Main;
 
-        /// <summary>
-        /// Выполняет инициализацию ViewModel
-        /// Обновляет список котов и вызывает базовую реализацию
-        /// метода Initialize для уведомления о готовности ViewModel
-        /// </summary>
+       
        
     }
 }
