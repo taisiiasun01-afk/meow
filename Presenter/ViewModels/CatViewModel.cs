@@ -1,13 +1,12 @@
-﻿using meow.core.Interfaces;
-using Shared;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows.Forms;
+using System.ComponentModel;
+using System.Globalization;
+using Shared;
+using meow.core.Interfaces;
 
 namespace Presenter.ViewModels
 {
@@ -18,7 +17,6 @@ namespace Presenter.ViewModels
     /// </summary>
     public class CatViewModel : ViewModel
     {
-        public event Action<string> GroupsReady;
         /// <summary>
         /// Хранит объект бизнес-логики для выполнения операций с данными о котах
         /// </summary>
@@ -494,7 +492,6 @@ namespace Presenter.ViewModels
                 }
 
                 StatusMessage = "Группировка выполнена.";
-                GroupsReady?.Invoke(GroupsText);
             }
             catch (Exception ex)
             {
@@ -534,7 +531,6 @@ namespace Presenter.ViewModels
                     Cats.Add(cat);
 
                 Cats.RaiseListChangedEvents = true;
-                MessageBox.Show(GroupsText);
                 Cats.ResetBindings();
 
                 SelectedCat = null;

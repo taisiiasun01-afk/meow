@@ -1,7 +1,6 @@
-﻿using Presenter;
+﻿using System.Windows;
+using Presenter;
 using Presenter.ViewModels;
-using System.Windows;
-using System.Windows.Input;
 
 namespace Meow.Views
 {
@@ -19,11 +18,12 @@ namespace Meow.Views
             base.OnStartup(e);
 
             var model = CatProgram.CreateModel();
-            var viewModelManager = new ViewModelManager(model);
-            var viewModel = viewModelManager.CreateCatViewModel();
 
-            var viewManager = new ViewManager();
-            viewManager.ShowView(ViewKey.Main, viewModel);
+            var viewModelManager =new ViewModelManager(model);
+
+            var viewManager =new ViewManager(viewModelManager);
+
+            viewManager.Start();
         }
     }
 }
