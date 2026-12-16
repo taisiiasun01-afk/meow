@@ -67,7 +67,6 @@ namespace Meow.Views
         }
 
         /// <summary>
-        /// Единственный метод создания представлений.
         /// Создаёт окно для ViewModel, назначает DataContext
         /// и отображает его.
         /// </summary>
